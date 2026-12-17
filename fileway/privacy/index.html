@@ -11,76 +11,114 @@
   <div class="lang"><strong>English</strong><a href="ru/">Русский</a></div>
   <div class="card">
     <h1>Fileway Privacy Policy</h1>
-    <p class="meta">Effective date: December 10, 2026</p>
+    <p class="meta">Effective date: December 17, 2026</p>
 
     <p>This policy explains what information the Fileway app for Android (package <code>com.dmn.fileway</code>) uses,
       why, and what is shared with third parties. “We” means the developer of Fileway.</p>
 
     <div class="summary">
       <strong>In short:</strong> Fileway works with your files on your device and, if you add them, on your own
-      network servers (SMB, FTP). We do not collect, store or transfer your files or personal data, and we have no
-      servers or accounts. Connection details and passwords stay on your device. The app shows ads through Google
-      AdMob, and Google may collect some device data for that purpose, as described below. Premium, an optional
-      one-time purchase that removes ads, is paid through Google Play; we never see your payment details.
+      network servers and cloud storage (SMB, FTP, SFTP, WebDAV). If you turn on its FTP server, a computer on your
+      Wi-Fi network can open your files with the password shown in the app. We do not collect, store or transfer your
+      files or personal data, and we have no servers or accounts. Connection details, passwords and keys stay on your
+      device. The app shows ads through Google AdMob, and Google may collect some device data for that purpose, as
+      described below. Premium, an optional one-time purchase that removes ads, is paid through Google Play; we never
+      see your payment details.
     </div>
 
     <h2>1. Your files</h2>
     <p>Fileway lets you browse, view, play, edit, copy, move, rename, delete, compress, search and share files stored
       on your device and memory cards. All of this happens on the device. Fileway does not upload your files anywhere
-      except to network servers you add yourself (section 2), and does not send their names or contents to us or to
-      third parties.</p>
+      except to network servers and cloud storage you add yourself (section 2) and to computers you let connect to its
+      FTP server (section 3), and does not send their names or contents to us or to third parties.</p>
     <p>When you use <em>Share</em> or <em>Open in another app</em>, the selected file is passed to the app you choose.
       What happens next is governed by that app’s privacy policy.</p>
     <p>When another app opens a file in Fileway, and when you open a file from a ZIP archive or a network server,
       Fileway makes a temporary copy in its private cache to show it. Fileway removes copies older than a day when
       it makes new ones, and Android may clear the cache at any time.</p>
 
-    <h2>2. Network connections (SMB, FTP)</h2>
+    <h2>2. Network connections (SMB, FTP, SFTP, WebDAV)</h2>
     <p>You can add connections to servers you choose: shared folders on Windows computers, NAS devices and routers
-      (SMB), and FTP or FTPS servers. Fileway connects directly from your device to the server; the connection does
-      not go through us or any third party. Files are transferred only between your device and that server, and only
-      when you copy, move or open them.</p>
+      (SMB), FTP and FTPS servers, SFTP servers (SSH, for example Linux computers, Raspberry Pi or a NAS) and WebDAV
+      servers and cloud storage (for example Nextcloud, ownCloud or Yandex Disk). Fileway connects directly from your
+      device to the server; the connection does not go through us. Files are transferred only between your device and
+      that server, and only when you copy, move or open them.</p>
     <ul>
-      <li><strong>Connection details</strong> (name, server address, port, user name, protocol options and the
-        fingerprint of a server certificate you chose to trust) are stored on your device in the app’s settings.</li>
-      <li><strong>Passwords</strong> are stored on your device encrypted with the Android Keystore.</li>
+      <li><strong>Connection details</strong> (name, server address, port, folder, user name, protocol options, the
+        fingerprint of a server certificate and the SSH host key of a server you chose to trust) are stored on your
+        device in the app’s settings.</li>
+      <li><strong>Passwords and SSH private keys.</strong> Passwords, and the private key you pick for an SFTP
+        connection together with its passphrase, are stored on your device encrypted with the Android Keystore and are
+        used only to sign in to that server.</li>
       <li>None of this is sent to us or to third parties, and it is not included in device backups. Deleting a
-        connection deletes its password; uninstalling the app deletes all connections.</li>
-      <li><strong>Encryption.</strong> Plain FTP sends the user name, password and files unencrypted, and SMB without
-        SMB 3 encryption sends files unencrypted, so others on the same network may be able to see them. Use FTPS or
-        SMB 3 when your server supports them. If a server’s certificate cannot be verified, Fileway shows its details
-        and asks you before connecting.</li>
+        connection deletes its password and key; uninstalling the app deletes all connections.</li>
+      <li><strong>Cloud storage.</strong> If you connect to a WebDAV service run by someone else (for example Yandex
+        Disk or a hosted Nextcloud), the files you upload are stored by that service under its operator’s privacy
+        policy.</li>
+      <li><strong>Encryption.</strong> Plain FTP sends the user name, password and files unencrypted; SMB without
+        SMB 3 encryption and WebDAV over HTTP send files unencrypted, so others on the same network may be able to see
+        them. SFTP, FTPS and WebDAV over HTTPS are encrypted; use them, or SMB 3, when your server supports them. If a
+        server’s certificate or SSH host key cannot be verified, Fileway shows its details and asks you before
+        connecting.</li>
       <li><strong>Local network search.</strong> Only when you start it, Fileway checks the addresses of your current
-        Wi-Fi or Ethernet network for SMB (port 445) and FTP (port 21) servers and asks the devices it finds for their
-        names (NetBIOS or DNS). The results are shown to you and are not stored or sent anywhere.</li>
+        Wi-Fi or Ethernet network for SMB (port 445), SFTP (port 22) and FTP (port 21) servers and asks the devices it
+        finds for their names (NetBIOS or DNS). The results are shown to you and are not stored or sent anywhere.</li>
     </ul>
 
-    <h2>3. Permissions and why they are needed</h2>
+    <h2>3. FTP server on your phone</h2>
+    <p>Only when you turn it on, Fileway runs an FTP server so that a computer on the same Wi-Fi network can open the
+      files on your phone, for example in File Explorer on Windows, Finder on a Mac or FileZilla. The computer connects
+      directly to your phone; the connection does not go through us or any third party.</p>
+    <ul>
+      <li><strong>Access.</strong> A computer needs the user name and password shown on the app’s FTP server screen.
+        The password is generated by the app and stored on your device encrypted with the Android Keystore; you can
+        replace it with a new one at any time.</li>
+      <li><strong>What a connected computer can do.</strong> It can see the folders on your phone’s storage and memory
+        cards and download files. Unless you turn on <em>Read only</em>, it can also upload, rename and delete files;
+        files deleted from a computer are deleted right away, without the trash.</li>
+      <li><strong>Encryption.</strong> The FTP server does not use encryption (File Explorer on Windows does not
+        support FTPS), so the user name, password and files travel over your network unencrypted. Turn the server on
+        only on a network you trust and stop it when you are done.</li>
+      <li><strong>Running in the background.</strong> The server keeps working while the app is in the background,
+        with a notification that shows its address and a Stop button. It stops when you stop it, when the phone leaves
+        the Wi-Fi network, or when Android limits background work.</li>
+      <li>Fileway does not record which files computers open and sends nothing about it to us or to third
+        parties.</li>
+    </ul>
+
+    <h2>4. Permissions and why they are needed</h2>
     <ul>
       <li><strong>All files access</strong> (Android 11 and later) or <strong>storage access</strong> (older versions):
-        the core function of a file manager — showing and managing your files and folders.</li>
+        the core function of a file manager — showing and managing your files and folders, also for the FTP
+        server.</li>
       <li><strong>List of installed apps</strong>: to show the “Apps” section (app name, icon, size, version) and open an
         app’s system settings or store page at your request. This list stays on the device.</li>
       <li><strong>Foreground service for media playback</strong> and <strong>keeping the device awake</strong>: to keep
         playing music when the app is in the background or the screen is off, and to show playback controls in the
         notification, on the lock screen and for headset buttons.</li>
-      <li><strong>Internet and network state</strong>: to connect to the network servers you add, to find your local
-        network for the local network search, for the update check through Google Play, and for the advertising SDK
-        to load ads.</li>
+      <li><strong>Foreground service for data transfer</strong> and <strong>keeping the device awake</strong>: to keep
+        the FTP server (section 3) working, and Wi-Fi from sleeping, while the app is in the background or the screen is
+        off.</li>
+      <li><strong>Notifications</strong> (Android 13 and later): asked when you start the FTP server, to show its
+        address and a Stop button. If you decline, the server still works and can be stopped in the app.</li>
+      <li><strong>Internet and network state</strong>: to connect to the network servers you add, to run the FTP server
+        on your Wi-Fi network, to find your local network for the local network search, for the update check through
+        Google Play, and for the advertising SDK to load ads.</li>
       <li><strong>Devices on the local network</strong> (Android 17 and later): asked before the first connection to
-        a network server, to reach servers on your home or office network. If you decline, network connections do not
-        work; the rest of the app works as usual.</li>
+        a network server and before starting the FTP server, to reach devices on your home or office network. If you
+        decline, network connections and the FTP server do not work; the rest of the app works as usual.</li>
       <li><strong>Advertising ID</strong>: added by the Google Mobile Ads SDK for showing and measuring ads.</li>
       <li><strong>In-app purchases through Google Play</strong>: to buy Premium and to check whether it has been
-        bought (section 7).</li>
+        bought (section 8).</li>
     </ul>
 
-    <h2>4. Data stored on the device</h2>
+    <h2>5. Data stored on the device</h2>
     <p>Fileway keeps the following on your device. It is not sent anywhere, is not included in device backups and is
       deleted when you uninstall the app:</p>
     <ul>
       <li>settings (for example, sort order, list or grid view, showing hidden files, theme, language, which app opens
-        which file type) and the network connections described in section 2;</li>
+        which file type), the network connections described in section 2 and the FTP server password and
+        <em>Read only</em> setting described in section 3;</li>
       <li>the last page read and your bookmarks in PDF files (for the last 100 files);</li>
       <li>whether Premium has been bought, so that no ads appear while the app starts (the app checks this with
         Google Play each time it is opened);</li>
@@ -88,10 +126,11 @@
       <li>files you delete on device storage: they are moved to a trash folder (<code>.Fileway/trash</code>) on the
         same storage and deleted automatically after the period set in the app’s settings (30 days by default;
         automatic deletion can be turned off), unless you restore or delete them earlier.
-        Files deleted on network servers are deleted right away.</li>
+        Files deleted on network servers, and files deleted by a computer connected to the FTP server, are deleted
+        right away.</li>
     </ul>
 
-    <h2>5. Advertising (Google AdMob)</h2>
+    <h2>6. Advertising (Google AdMob)</h2>
     <p>Fileway is free and shows ads using the Google Mobile Ads SDK (Google AdMob), provided by Google LLC. To serve
       ads, measure them and prevent fraud, the SDK may collect and process:</p>
     <ul>
@@ -109,15 +148,15 @@
       change your choice at any time via <em>Privacy settings</em> on the app’s Settings screen when this option is
       available. You can also reset or delete your Advertising ID and opt out of personalized ads in your device
       settings (Settings → Privacy → Ads, or Settings → Google → Ads).</p>
-    <p>If you buy Premium (section 7), Fileway stops loading ads and no longer asks for ad consent.</p>
+    <p>If you buy Premium (section 8), Fileway stops loading ads and no longer asks for ad consent.</p>
 
-    <h2>6. App updates (Google Play)</h2>
+    <h2>7. App updates (Google Play)</h2>
     <p>Fileway asks the Google Play app whether a newer version is available and, if you agree, downloads and installs
       it through Google Play. This check is handled by Google Play under
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>; Fileway itself sends no personal data for
       it.</p>
 
-    <h2>7. Purchases (Google Play)</h2>
+    <h2>8. Purchases (Google Play)</h2>
     <p>Premium is an optional one-time purchase that removes ads. It is bought and paid for entirely in Google Play,
       under the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. Fileway never sees or stores your
@@ -127,25 +166,26 @@
       date). We use it only for refunds, accounting and your support requests; Google keeps it under its own
       policies.</p>
 
-    <h2>8. Sharing and selling of data</h2>
+    <h2>9. Sharing and selling of data</h2>
     <p>We do not sell personal data and do not share it with anyone. The only third party that receives data from the
-      app is Google, for ad delivery, the update check and purchases described above. Network servers
-      you add yourself receive only what is needed to work with them: your user name and password for that server and
-      the files you transfer.</p>
+      app is Google, for ad delivery, the update check and purchases described above. Network servers and cloud storage
+      you add yourself receive only what is needed to work with them: your user name and password or SSH key for that
+      server and the files you transfer. Computers you let connect to the FTP server receive the files they open.</p>
 
-    <h2>9. Data retention and deletion</h2>
+    <h2>10. Data retention and deletion</h2>
     <p>We have no servers and keep no data about you, so there is nothing for us to delete. Data on your device is
-      described in sections 2 and 4: you can delete a connection at any time, and everything is removed when you
+      described in sections 2, 3 and 5: you can delete a connection at any time, and everything is removed when you
       uninstall the app. Data collected by Google for advertising, and the records of purchases in Google Play, are
-      handled according to Google’s policies; you can manage them in your Google account and device settings.</p>
+      handled according to Google’s policies; you can manage them in your Google account and device settings. Files you
+      upload to a cloud service are kept by that service until you delete them there.</p>
 
-    <h2>10. Children</h2>
+    <h2>11. Children</h2>
     <p>Fileway is not directed to children under 13 and we do not knowingly collect children’s personal data.</p>
 
-    <h2>11. Changes to this policy</h2>
+    <h2>12. Changes to this policy</h2>
     <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
 
-    <h2>12. Contact</h2>
+    <h2>13. Contact</h2>
     <p>Questions about this policy or about the app: <a href="mailto:abdukulov.work@gmail.com">abdukulov.work@gmail.com</a></p>
   </div>
   <footer><a href="../../">All app policies</a></footer>
