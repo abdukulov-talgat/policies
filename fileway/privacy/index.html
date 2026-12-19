@@ -11,14 +11,14 @@
   <div class="lang"><strong>English</strong><a href="ru/">Русский</a></div>
   <div class="card">
     <h1>Fileway Privacy Policy</h1>
-    <p class="meta">Effective date: December 17, 2026</p>
+    <p class="meta">Effective date: December 19, 2026</p>
 
     <p>This policy explains what information the Fileway app for Android (package <code>com.dmn.fileway</code>) uses,
       why, and what is shared with third parties. “We” means the developer of Fileway.</p>
 
     <div class="summary">
       <strong>In short:</strong> Fileway works with your files on your device and, if you add them, on your own
-      network servers and cloud storage (SMB, FTP, SFTP, WebDAV). If you turn on its FTP server, a computer on your
+      network servers and cloud storage (SMB, FTP, SFTP, WebDAV) and in your Google Drive. If you turn on its FTP server, a computer on your
       Wi-Fi network can open your files with the password shown in the app. We do not collect, store or transfer your
       files or personal data, and we have no servers or accounts. Connection details, passwords and keys stay on your
       device. The app shows ads through Google AdMob, and Google may collect some device data for that purpose, as
@@ -29,12 +29,13 @@
     <h2>1. Your files</h2>
     <p>Fileway lets you browse, view, play, edit, copy, move, rename, delete, compress, search and share files stored
       on your device and memory cards. All of this happens on the device. Fileway does not upload your files anywhere
-      except to network servers and cloud storage you add yourself (section 2) and to computers you let connect to its
-      FTP server (section 3), and does not send their names or contents to us or to third parties.</p>
+      except to network servers and cloud storage you add yourself (section 2), to your Google Drive if you add it
+      (section 3) and to computers you let connect to its FTP server (section 4), and does not send their names or
+      contents to us or to third parties.</p>
     <p>When you use <em>Share</em> or <em>Open in another app</em>, the selected file is passed to the app you choose.
       What happens next is governed by that app’s privacy policy.</p>
-    <p>When another app opens a file in Fileway, and when you open a file from a ZIP archive or a network server,
-      Fileway makes a temporary copy in its private cache to show it. Fileway removes copies older than a day when
+    <p>When another app opens a file in Fileway, and when you open a file from a ZIP archive, a network server or
+      Google Drive, Fileway makes a temporary copy in its private cache to show it. Fileway removes copies older than a day when
       it makes new ones, and Android may clear the cache at any time.</p>
 
     <h2>2. Network connections (SMB, FTP, SFTP, WebDAV)</h2>
@@ -65,7 +66,38 @@
         finds for their names (NetBIOS or DNS). The results are shown to you and are not stored or sent anywhere.</li>
     </ul>
 
-    <h2>3. FTP server on your phone</h2>
+    <h2>3. Google Drive</h2>
+    <p>You can add your Google Drive to browse and manage the files in it. Fileway uses Google’s own sign-in: the
+      account chooser and the consent screen are shown by Google Play services, and Fileway never sees your Google
+      password. Fileway connects directly from your device to Google; the connection does not go through us.</p>
+    <ul>
+      <li><strong>What Fileway accesses.</strong> With your permission, Fileway gets access to the Google Drive of the
+        account you choose (Google Drive API, scope <code>https://www.googleapis.com/auth/drive</code>). It lists your
+        files and folders; downloads a file when you open, copy or share it; uploads files you copy or move to Google
+        Drive; and creates folders, renames, moves and deletes items when you ask. Deleted items go to the Google Drive
+        trash. Fileway also reads your Google account’s email address and name from Google Drive to label the
+        connection.</li>
+      <li><strong>How this data is used.</strong> Only to show your Google Drive in the app and to do what you ask.
+        Fileway does not use it for advertising, does not use it to build profiles, and does not let anyone read
+        it.</li>
+      <li><strong>Storage.</strong> The connection (its name and your account’s email address) is kept in the app’s
+        settings on your device. Access tokens are issued and kept by Google Play services, not stored by Fileway. Files
+        you open from Google Drive are copied to the app’s private cache for a short time (section 1). None of this is
+        sent to us or included in device backups.</li>
+      <li><strong>Sharing.</strong> We do not share, sell or transfer data received from Google APIs to anyone. It is
+        never sent to us, to the advertising SDK (section 7) or to other third parties; files go only between your device
+        and your Google Drive, or to an app you choose to share a file with.</li>
+      <li><strong>Removing access.</strong> Deleting the Google Drive connection in Fileway (long-press its tile and
+        choose Delete) revokes Fileway’s access to your Google Drive; uninstalling the app deletes the connection. You
+        can also remove the access at any time in your Google Account (Security → Your connections to third-party apps
+        &amp; services). Your files in Google Drive stay as they are.</li>
+      <li><strong>Limited Use.</strong> Fileway’s use and transfer to any other app of information received from Google
+        APIs will adhere to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.</li>
+    </ul>
+
+    <h2>4. FTP server on your phone</h2>
     <p>Only when you turn it on, Fileway runs an FTP server so that a computer on the same Wi-Fi network can open the
       files on your phone, for example in File Explorer on Windows, Finder on a Mac or FileZilla. The computer connects
       directly to your phone; the connection does not go through us or any third party.</p>
@@ -86,7 +118,7 @@
         parties.</li>
     </ul>
 
-    <h2>4. Permissions and why they are needed</h2>
+    <h2>5. Permissions and why they are needed</h2>
     <ul>
       <li><strong>All files access</strong> (Android 11 and later) or <strong>storage access</strong> (older versions):
         the core function of a file manager — showing and managing your files and folders, also for the FTP
@@ -97,11 +129,14 @@
         playing music when the app is in the background or the screen is off, and to show playback controls in the
         notification, on the lock screen and for headset buttons.</li>
       <li><strong>Foreground service for data transfer</strong> and <strong>keeping the device awake</strong>: to keep
-        the FTP server (section 3) working, and Wi-Fi from sleeping, while the app is in the background or the screen is
+        the FTP server (section 4) working, and Wi-Fi from sleeping, while the app is in the background or the screen is
         off.</li>
       <li><strong>Notifications</strong> (Android 13 and later): asked when you start the FTP server, to show its
         address and a Stop button. If you decline, the server still works and can be stopped in the app.</li>
-      <li><strong>Internet and network state</strong>: to connect to the network servers you add, to run the FTP server
+      <li><strong>Google account for Google Drive</strong>: no Android permission is needed. When you add Google Drive,
+        Google Play services show Google’s account chooser and consent screen, and Fileway gets access only to the
+        Google Drive of the account you choose (section 3).</li>
+      <li><strong>Internet and network state</strong>: to connect to the network servers and Google Drive you add, to run the FTP server
         on your Wi-Fi network, to find your local network for the local network search, for the update check through
         Google Play, and for the advertising SDK to load ads.</li>
       <li><strong>Devices on the local network</strong> (Android 17 and later): asked before the first connection to
@@ -109,16 +144,16 @@
         decline, network connections and the FTP server do not work; the rest of the app works as usual.</li>
       <li><strong>Advertising ID</strong>: added by the Google Mobile Ads SDK for showing and measuring ads.</li>
       <li><strong>In-app purchases through Google Play</strong>: to buy Premium and to check whether it has been
-        bought (section 8).</li>
+        bought (section 9).</li>
     </ul>
 
-    <h2>5. Data stored on the device</h2>
+    <h2>6. Data stored on the device</h2>
     <p>Fileway keeps the following on your device. It is not sent anywhere, is not included in device backups and is
       deleted when you uninstall the app:</p>
     <ul>
       <li>settings (for example, sort order, list or grid view, showing hidden files, theme, language, which app opens
-        which file type), the network connections described in section 2 and the FTP server password and
-        <em>Read only</em> setting described in section 3;</li>
+        which file type), the network connections described in section 2, the Google Drive connection described in
+        section 3 and the FTP server password and <em>Read only</em> setting described in section 4;</li>
       <li>the last page read and your bookmarks in PDF files (for the last 100 files);</li>
       <li>whether Premium has been bought, so that no ads appear while the app starts (the app checks this with
         Google Play each time it is opened);</li>
@@ -127,10 +162,10 @@
         same storage and deleted automatically after the period set in the app’s settings (30 days by default;
         automatic deletion can be turned off), unless you restore or delete them earlier.
         Files deleted on network servers, and files deleted by a computer connected to the FTP server, are deleted
-        right away.</li>
+        right away; files deleted in Google Drive go to the Google Drive trash.</li>
     </ul>
 
-    <h2>6. Advertising (Google AdMob)</h2>
+    <h2>7. Advertising (Google AdMob)</h2>
     <p>Fileway is free and shows ads using the Google Mobile Ads SDK (Google AdMob), provided by Google LLC. To serve
       ads, measure them and prevent fraud, the SDK may collect and process:</p>
     <ul>
@@ -148,15 +183,15 @@
       change your choice at any time via <em>Privacy settings</em> on the app’s Settings screen when this option is
       available. You can also reset or delete your Advertising ID and opt out of personalized ads in your device
       settings (Settings → Privacy → Ads, or Settings → Google → Ads).</p>
-    <p>If you buy Premium (section 8), Fileway stops loading ads and no longer asks for ad consent.</p>
+    <p>If you buy Premium (section 9), Fileway stops loading ads and no longer asks for ad consent.</p>
 
-    <h2>7. App updates (Google Play)</h2>
+    <h2>8. App updates (Google Play)</h2>
     <p>Fileway asks the Google Play app whether a newer version is available and, if you agree, downloads and installs
       it through Google Play. This check is handled by Google Play under
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>; Fileway itself sends no personal data for
       it.</p>
 
-    <h2>8. Purchases (Google Play)</h2>
+    <h2>9. Purchases (Google Play)</h2>
     <p>Premium is an optional one-time purchase that removes ads. It is bought and paid for entirely in Google Play,
       under the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. Fileway never sees or stores your
@@ -166,26 +201,27 @@
       date). We use it only for refunds, accounting and your support requests; Google keeps it under its own
       policies.</p>
 
-    <h2>9. Sharing and selling of data</h2>
+    <h2>10. Sharing and selling of data</h2>
     <p>We do not sell personal data and do not share it with anyone. The only third party that receives data from the
-      app is Google, for ad delivery, the update check and purchases described above. Network servers and cloud storage
-      you add yourself receive only what is needed to work with them: your user name and password or SSH key for that
-      server and the files you transfer. Computers you let connect to the FTP server receive the files they open.</p>
+      app is Google, for ad delivery, the update check and purchases described above, and Google Drive if you add it
+      (section 3). Network servers and cloud storage you add yourself receive only what is needed to work with them:
+      your user name and password or SSH key for that server and the files you transfer. Computers you let connect to
+      the FTP server receive the files they open.</p>
 
-    <h2>10. Data retention and deletion</h2>
+    <h2>11. Data retention and deletion</h2>
     <p>We have no servers and keep no data about you, so there is nothing for us to delete. Data on your device is
-      described in sections 2, 3 and 5: you can delete a connection at any time, and everything is removed when you
-      uninstall the app. Data collected by Google for advertising, and the records of purchases in Google Play, are
+      described in sections 2, 3, 4 and 6: you can delete a connection at any time (for Google Drive this also revokes
+      Fileway’s access), and everything is removed when you uninstall the app. Data collected by Google for advertising, and the records of purchases in Google Play, are
       handled according to Google’s policies; you can manage them in your Google account and device settings. Files you
       upload to a cloud service are kept by that service until you delete them there.</p>
 
-    <h2>11. Children</h2>
+    <h2>12. Children</h2>
     <p>Fileway is not directed to children under 13 and we do not knowingly collect children’s personal data.</p>
 
-    <h2>12. Changes to this policy</h2>
+    <h2>13. Changes to this policy</h2>
     <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
 
-    <h2>13. Contact</h2>
+    <h2>14. Contact</h2>
     <p>Questions about this policy or about the app: <a href="mailto:abdukulov.work@gmail.com">abdukulov.work@gmail.com</a></p>
   </div>
   <footer><a href="../../">All app policies</a></footer>
