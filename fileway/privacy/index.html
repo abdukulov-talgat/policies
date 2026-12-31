@@ -11,7 +11,7 @@
   <div class="lang"><strong>English</strong><a href="ru/">Русский</a></div>
   <div class="card">
     <h1>Fileway Privacy Policy</h1>
-    <p class="meta">Effective date: December 27, 2026</p>
+    <p class="meta">Effective date: December 31, 2026</p>
 
     <p>This policy explains what information the Fileway app for Android (package <code>com.dmn.fileway</code>) uses,
       why, and what is shared with third parties. “We” means the developer of Fileway.</p>
@@ -89,7 +89,7 @@
         you open from Google Drive are copied to the app’s private cache for a short time (section 1). None of this is
         sent to us or included in device backups.</li>
       <li><strong>Sharing.</strong> We do not share, sell or transfer data received from Google APIs to anyone. It is
-        never sent to us, to the advertising SDK (section 7) or to other third parties; files go only between your device
+        never sent to us, to the advertising SDK (section 8) or to other third parties; files go only between your device
         and your Google Drive, or to an app you choose to share a file with.</li>
       <li><strong>Removing access.</strong> Deleting the Google Drive connection in Fileway (long-press its tile and
         choose Delete) revokes Fileway’s access to your Google Drive; uninstalling the app deletes the connection. You
@@ -122,7 +122,31 @@
         parties.</li>
     </ul>
 
-    <h2>5. Permissions and why they are needed</h2>
+    <h2>5. Network tools</h2>
+    <p>Fileway can check your network: Connection check, ping, traceroute, ports, DNS, Devices on the network, My network
+      and Wake on LAN. A check starts only when you run it. Requests go directly from your device; they do not go through
+      us, and we do not receive the results.</p>
+    <ul>
+      <li><strong>Checking an address.</strong> Ping, traceroute, the port check and Connection check contact the address
+        you type or choose, or the server of your connection. As with any connection, that address and the nodes on the
+        way to it see your device’s IP address. Connection check also signs in to your server with the saved user name
+        and password or key, just as a normal connection does.</li>
+      <li><strong>DNS.</strong> The name or address you ask about is sent to the DNS server your phone uses or to the
+        server you choose: Cloudflare, Google, Quad9 or your own. Public servers have their own privacy policies. To label
+        nodes and devices, Fileway asks the DNS server your phone uses for their names.</li>
+      <li><strong>Devices on the network.</strong> Fileway checks the addresses of the current Wi-Fi or Ethernet network
+        and asks the devices it finds for their names and open ports. The list is shown to you and is not saved.</li>
+      <li><strong>External address.</strong> Only when you tap <em>Show</em>, Fileway opens
+        <code>https://icanhazip.com</code>. This website, run by Cloudflare, sees your device’s IP address, as any website
+        does, and sends it back. The address is shown to you and is not saved.
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a> applies.</li>
+      <li><strong>Wake on LAN.</strong> Fileway sends a wake-up signal with your computer’s MAC address to the current
+        network.</li>
+      <li><strong>What is stored on the device.</strong> Recent addresses, the chosen ports and DNS server, and the
+        computers you save for waking (name, address, MAC address).</li>
+    </ul>
+
+    <h2>6. Permissions and why they are needed</h2>
     <ul>
       <li><strong>All files access</strong> (Android 11 and later) or <strong>storage access</strong> (older versions):
         the core function of a file manager — showing and managing your files and folders, also for the FTP
@@ -145,28 +169,32 @@
         Google Play services show Google’s account chooser and consent screen, and Fileway gets access only to the
         Google Drive of the account you choose (section 3).</li>
       <li><strong>Internet and network state</strong>: to connect to the network servers and Google Drive you add, to run the FTP server
-        on your Wi-Fi network, to find your local network for the local network search, for the update check through
+        on your Wi-Fi network, to find your local network for the local network search, for the network tools (section 5), for the update check through
         Google Play, and for the advertising SDK to load ads.</li>
+      <li><strong>Wi-Fi state</strong>: to show the signal and speed in My network. Fileway does not learn the name of the
+        network or your location.</li>
       <li><strong>Devices on the local network</strong> (Android 17 and later): asked before the first connection to
-        a network server and before starting the FTP server, to reach devices on your home or office network. If you
-        decline, network connections and the FTP server do not work; the rest of the app works as usual.</li>
+        a network server, before starting the FTP server and before the network tools check devices on your network, to reach devices on your home or office network. If you
+        decline, connections to servers on your network, the FTP server and checks of devices on it do not work; the rest of the app works as usual.</li>
       <li><strong>Advertising ID</strong>: added by the Google Mobile Ads SDK for showing and measuring ads.</li>
       <li><strong>In-app purchases through Google Play</strong>: to buy Premium and to check whether it has been
-        bought (section 9).</li>
+        bought (section 10).</li>
     </ul>
 
-    <h2>6. Data stored on the device</h2>
+    <h2>7. Data stored on the device</h2>
     <p>Fileway keeps the following on your device. It is not sent anywhere, is not included in device backups and is
       deleted when you uninstall the app:</p>
     <ul>
       <li>settings (for example, sort order, list or grid view, showing hidden files, theme, language, which app opens
         which file type), the network connections described in section 2, the Google Drive connection described in
         section 3 and the FTP server password and <em>Read only</em> setting described in section 4;</li>
+      <li>the data of the network tools described in section 5: recent addresses, the chosen ports and DNS server, and
+        the computers to wake;</li>
       <li>the last page read and your bookmarks in PDF files (for the last 100 files);</li>
       <li>whether Premium has been bought, so that no ads appear while the app starts (the app checks this with
         Google Play each time it is opened);</li>
       <li>when you first opened the app, on how many days you have opened it, how many file operations have succeeded and
-        when the app last asked for a rating, so that it asks rarely and at a suitable moment (section 10);</li>
+        when the app last asked for a rating, so that it asks rarely and at a suitable moment (section 11);</li>
       <li>previews of images, videos, music covers and PDF pages in the app’s cache, to show file lists faster;</li>
       <li>files you delete on device storage: they are moved to a trash folder (<code>.Fileway/trash</code>) on the
         same storage and deleted automatically after the period set in the app’s settings (30 days by default;
@@ -175,7 +203,7 @@
         right away; files deleted in Google Drive go to the Google Drive trash.</li>
     </ul>
 
-    <h2>7. Advertising (Google AdMob)</h2>
+    <h2>8. Advertising (Google AdMob)</h2>
     <p>Fileway is free and shows ads using the Google Mobile Ads SDK (Google AdMob), provided by Google LLC. To serve
       ads, measure them and prevent fraud, the SDK may collect and process:</p>
     <ul>
@@ -193,15 +221,15 @@
       change your choice at any time via <em>Privacy settings</em> on the app’s Settings screen when this option is
       available. You can also reset or delete your Advertising ID and opt out of personalized ads in your device
       settings (Settings → Privacy → Ads, or Settings → Google → Ads).</p>
-    <p>If you buy Premium (section 9), Fileway stops loading ads and no longer asks for ad consent.</p>
+    <p>If you buy Premium (section 10), Fileway stops loading ads and no longer asks for ad consent.</p>
 
-    <h2>8. App updates (Google Play)</h2>
+    <h2>9. App updates (Google Play)</h2>
     <p>Fileway asks the Google Play app whether a newer version is available and, if you agree, downloads and installs
       it through Google Play. This check is handled by Google Play under
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>; Fileway itself sends no personal data for
       it.</p>
 
-    <h2>9. Purchases (Google Play)</h2>
+    <h2>10. Purchases (Google Play)</h2>
     <p>Premium is an optional one-time purchase that removes ads. It is bought and paid for entirely in Google Play,
       under the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and
       <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. Fileway never sees or stores your
@@ -211,7 +239,7 @@
       date). We use it only for refunds, accounting and your support requests; Google keeps it under its own
       policies.</p>
 
-    <h2>10. Ratings and reviews (Google Play)</h2>
+    <h2>11. Ratings and reviews (Google Play)</h2>
     <p>From time to time, after you have used Fileway for a while, the app may ask Google Play to show its rating card.
       The card is shown by Google Play, and you can close it without rating. The <em>Rate Fileway</em> item in the
       settings opens the Fileway page in Google Play.</p>
@@ -222,27 +250,28 @@
       and may reply there; reviews left by testers of a test version are visible only to us. You can change or delete
       your review in Google Play at any time.</p>
 
-    <h2>11. Sharing and selling of data</h2>
-    <p>We do not sell personal data and do not share it with anyone. The only third party that receives data from the
-      app is Google, for ad delivery, the update check, purchases and the rating card described above, and Google Drive if you add it
+    <h2>12. Sharing and selling of data</h2>
+    <p>We do not sell personal data and do not share it with anyone. Google receives data from the
+      app for ad delivery, the update check, purchases and the rating card described above, and Google Drive if you add it
       (section 3). Network servers and cloud storage you add yourself receive only what is needed to work with them:
       your user name and password or SSH key for that server and the files you transfer. Computers you let connect to
-      the FTP server receive the files they open.</p>
+      the FTP server receive the files they open. Requests of the network tools go only where you direct them, as
+      described in section 5.</p>
 
-    <h2>12. Data retention and deletion</h2>
+    <h2>13. Data retention and deletion</h2>
     <p>We have no servers and keep no data about you, so there is nothing for us to delete. Data on your device is
-      described in sections 2, 3, 4 and 6: you can delete a connection at any time (for Google Drive this also revokes
+      described in sections 2, 3, 4, 5 and 7: you can delete a connection at any time (for Google Drive this also revokes
       Fileway’s access), and everything is removed when you uninstall the app. Data collected by Google for advertising, and the records of purchases in Google Play, are
       handled according to Google’s policies; you can manage them in your Google account and device settings. Files you
       upload to a cloud service are kept by that service until you delete them there.</p>
 
-    <h2>13. Children</h2>
+    <h2>14. Children</h2>
     <p>Fileway is not directed to children under 13 and we do not knowingly collect children’s personal data.</p>
 
-    <h2>14. Changes to this policy</h2>
+    <h2>15. Changes to this policy</h2>
     <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
 
-    <h2>15. Contact</h2>
+    <h2>16. Contact</h2>
     <p>Questions about this policy or about the app: <a href="mailto:abdukulov.work@gmail.com">abdukulov.work@gmail.com</a></p>
   </div>
   <footer><a href="../../">All app policies</a></footer>
