@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PingDolphin — Privacy Policy</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<main>
+  <div class="lang"><strong>English</strong><a href="ru/">Русский</a></div>
+  <div class="card">
+    <h1>PingDolphin Privacy Policy</h1>
+    <p class="meta">Effective date: December 31, 2026</p>
+
+    <p>This policy explains what information the PingDolphin app for Android (package <code>com.dmn.pingdolphin</code>)
+      uses, why, and what is shared with third parties. “We” means the developer of PingDolphin.</p>
+
+    <div class="summary">
+      <strong>In short:</strong> PingDolphin checks networks and devices from your phone. Requests go directly to the
+      addresses you choose; we have no servers or accounts and do not receive your addresses, your device list or the
+      results. The app shows ads through Google AdMob, and Google may collect some device data for that purpose, as
+      described below. Premium, an optional one-time purchase that removes ads, is paid through Google Play; we never
+      see your payment details.
+    </div>
+
+    <h2>1. Network tools</h2>
+    <p>A check starts only when you run it. Requests go directly from your device; they do not go through us.</p>
+    <ul>
+      <li><strong>Checking an address.</strong> Ping, traceroute, the port check and Connection check contact the address
+        you type or choose. As with any connection, that address and the nodes on the way to it see your device’s IP
+        address.</li>
+      <li><strong>DNS.</strong> The name or address you ask about is sent to the DNS server your phone uses or to the
+        server you choose: Cloudflare, Google, Quad9 or your own. Public servers have their own privacy policies. To label
+        nodes and devices, PingDolphin asks the DNS server your phone uses for their names.</li>
+      <li><strong>Devices on the network.</strong> PingDolphin checks the addresses of the current Wi-Fi or Ethernet
+        network and asks the devices it finds for their names and open ports. The list is shown to you and is not
+        saved.</li>
+      <li><strong>External address.</strong> Only when you tap <em>Show</em>, PingDolphin opens
+        <code>https://icanhazip.com</code>. This website, run by Cloudflare, sees your device’s IP address, as any website
+        does, and sends it back. The address is shown to you and is not saved.
+        <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a> applies.</li>
+      <li><strong>Wake on LAN.</strong> PingDolphin sends a wake-up signal with your computer’s MAC address to the current
+        network.</li>
+    </ul>
+
+    <h2>2. Watching addresses in the background</h2>
+    <p>Only if you add an address to <em>Watching</em>, PingDolphin checks it about every 15 minutes, also when the app is
+      closed, and shows a notification when the address stops answering and when it answers again. The check contacts
+      only that address; if it is a name, the phone first looks it up in DNS as usual. When an address on the internet
+      does not answer, PingDolphin asks Android to check the phone’s own internet connection. The results are kept only
+      on your device. To stop, delete the address in the app.</p>
+
+    <h2>3. Permissions and why they are needed</h2>
+    <ul>
+      <li><strong>Internet, network state and Wi-Fi state</strong>: to run the checks and to show the network your phone is
+        connected to.</li>
+      <li><strong>Devices on your local network</strong> (Android 17 and later): to reach devices on your own network.
+        Android asks you the first time it is needed.</li>
+      <li><strong>Notifications</strong> (Android 13 and later): asked when you add an address to <em>Watching</em>, to
+        tell you about it. If you decline, the results are still shown in the app.</li>
+      <li><strong>Running after a restart, keeping the device awake and foreground service</strong>: used by Android’s
+        background work component for the checks described in section 2.</li>
+      <li><strong>Advertising ID</strong>: used by the advertising SDK (section 5).</li>
+    </ul>
+    <p>PingDolphin does not ask for your location, contacts, files, camera or microphone.</p>
+
+    <h2>4. Data stored on the device</h2>
+    <p>PingDolphin keeps the following on your device. It is not sent anywhere, is not included in device backups and is
+      deleted when you uninstall the app:</p>
+    <ul>
+      <li>settings (theme and language), recent addresses, the chosen ports and DNS server;</li>
+      <li>the computers you save for waking (name, address, MAC address);</li>
+      <li>the addresses you watch (name, address, port), the result of the last check and an hourly history for the last
+        24 hours;</li>
+      <li>whether Premium has been bought, so that no ads appear while the app starts (the app checks this with
+        Google Play each time it is opened).</li>
+    </ul>
+
+    <h2>5. Advertising (Google AdMob)</h2>
+    <p>PingDolphin is free and shows ads using the Google Mobile Ads SDK (Google AdMob), provided by Google LLC. To serve
+      ads, measure them and prevent fraud, the SDK may collect and process:</p>
+    <ul>
+      <li>device and advertising identifiers (such as the Advertising ID);</li>
+      <li>IP address, from which an approximate location may be derived;</li>
+      <li>information about the device, operating system and app (model, language, app version);</li>
+      <li>interactions with ads (views, clicks) and diagnostic data (for example, crash logs related to the SDK).</li>
+    </ul>
+    <p>This data is collected and processed by Google, not by us; we only receive aggregated ad statistics.
+      According to Google, the data is encrypted in transit. Learn more in
+      <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and
+      <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
+    <p><strong>Your choices.</strong> Where required by law (for example, in the European Economic Area, the United
+      Kingdom and Switzerland), PingDolphin asks for your consent using Google’s consent form before ads are loaded. You can
+      change your choice at any time via <em>Privacy settings</em> on the app’s Settings screen when this option is
+      available. You can also reset or delete your Advertising ID and opt out of personalized ads in your device
+      settings (Settings → Privacy → Ads, or Settings → Google → Ads).</p>
+    <p>If you buy Premium (section 7), PingDolphin stops loading ads and no longer asks for ad consent.</p>
+
+    <h2>6. Sharing and selling of data</h2>
+    <p>We do not sell personal data and do not share it with anyone. Google receives data from the app for ad delivery and
+      purchases, as described here. Requests of the network tools go only where you direct them (sections 1 and 2).</p>
+
+    <h2>7. Purchases (Google Play)</h2>
+    <p>Premium is an optional one-time purchase that removes ads. It is bought and paid for entirely in Google Play,
+      under the <a href="https://play.google.com/about/play-terms/">Google Play Terms of Service</a> and
+      <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. PingDolphin never sees or stores your
+      payment details. From Google Play the app receives only the record of the Premium purchase (whether it is bought,
+      pending or refunded) and confirms the purchase to Google Play; this stays on the device and is not sent to us.</p>
+    <p>Google Play gives us order information in Google Play Console (for example, the order number, product, price and
+      date). We use it only for refunds, accounting and your support requests; Google keeps it under its own
+      policies.</p>
+
+    <h2>8. Data retention and deletion</h2>
+    <p>We have no servers and keep no data about you, so there is nothing for us to delete. Data on your device
+      (section 4) can be deleted in the app and is removed when you uninstall it. Data collected by Google for advertising,
+      and the records of purchases in Google Play, are handled according to Google’s policies; you can manage them in your
+      Google account and device settings.</p>
+
+    <h2>9. Children</h2>
+    <p>PingDolphin is not directed to children under 13 and we do not knowingly collect children’s personal data.</p>
+
+    <h2>10. Changes to this policy</h2>
+    <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
+
+    <h2>11. Contact</h2>
+    <p>Questions about this policy or about the app: <a href="mailto:abdukulov.work@gmail.com">abdukulov.work@gmail.com</a></p>
+  </div>
+  <footer><a href="../../">All app policies</a></footer>
+</main>
+</body>
+</html>

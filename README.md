@@ -12,7 +12,10 @@ assets/style.css              общий стиль всех страниц
 <app>/privacy/ru/index.html   то же на русском
 ```
 
-Сейчас: `fileway/privacy/` → https://abdukulov-talgat.github.io/policies/fileway/privacy/
+Сейчас:
+
+- `fileway/privacy/` → https://abdukulov-talgat.github.io/policies/fileway/privacy/
+- `pingdolphin/privacy/` → https://abdukulov-talgat.github.io/policies/pingdolphin/privacy/
 
 ## Как добавить политику нового приложения
 
