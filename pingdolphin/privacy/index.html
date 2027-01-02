@@ -11,7 +11,7 @@
   <div class="lang"><strong>English</strong><a href="ru/">Русский</a></div>
   <div class="card">
     <h1>PingDolphin Privacy Policy</h1>
-    <p class="meta">Effective date: December 31, 2026</p>
+    <p class="meta">Effective date: January 2, 2027</p>
 
     <p>This policy explains what information the PingDolphin app for Android (package <code>com.dmn.pingdolphin</code>)
       uses, why, and what is shared with third parties. “We” means the developer of PingDolphin.</p>
@@ -27,19 +27,27 @@
     <h2>1. Network tools</h2>
     <p>A check starts only when you run it. Requests go directly from your device; they do not go through us.</p>
     <ul>
-      <li><strong>Checking an address.</strong> Ping, traceroute, the port check and Connection check contact the address
-        you type or choose. As with any connection, that address and the nodes on the way to it see your device’s IP
+      <li><strong>Checking an address.</strong> Ping (including over TCP and HTTP), traceroute, the port check, the
+        certificate viewer and Connection check contact the address you type or choose. As with any connection, that address and the nodes on the way to it see your device’s IP
         address.</li>
       <li><strong>DNS.</strong> The name or address you ask about is sent to the DNS server your phone uses or to the
         server you choose: Cloudflare, Google, Quad9 or your own. Public servers have their own privacy policies. To label
         nodes and devices, PingDolphin asks the DNS server your phone uses for their names.</li>
       <li><strong>Devices on the network.</strong> PingDolphin checks the addresses of the current Wi-Fi or Ethernet
-        network and asks the devices it finds for their names and open ports. The list is shown to you and is not
+        network, or of the range you enter, and asks the devices it finds for their names and open ports. The list is shown to you and is not
         saved.</li>
       <li><strong>External address.</strong> Only when you tap <em>Show</em>, PingDolphin opens
         <code>https://icanhazip.com</code>. This website, run by Cloudflare, sees your device’s IP address, as any website
         does, and sends it back. The address is shown to you and is not saved.
         <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a> applies.</li>
+      <li><strong>WHOIS.</strong> Only when you tap the button, PingDolphin finds out who a domain, address or network number
+        is registered to. It first downloads general lists of registries from <code>https://data.iana.org</code>; this request
+        does not say what you are looking for. The domain, address or number is then sent to the registry responsible for it.
+        The registry, as any website, sees your device’s IP address and has its own privacy policy. Registries are not asked
+        about home addresses.</li>
+      <li><strong>Subnets.</strong> The calculation is done on the device; nothing is sent anywhere.</li>
+      <li><strong>Saving results.</strong> <em>Save to file</em> writes a CSV table where you choose, and <em>Share</em> passes
+        the report to the app you select.</li>
       <li><strong>Wake on LAN.</strong> PingDolphin sends a wake-up signal with your computer’s MAC address to the current
         network.</li>
     </ul>
@@ -48,8 +56,10 @@
     <p>Only if you add an address to <em>Watching</em>, PingDolphin checks it about every 15 minutes, also when the app is
       closed, and shows a notification when the address stops answering and when it answers again. The check contacts
       only that address; if it is a name, the phone first looks it up in DNS as usual. When an address on the internet
-      does not answer, PingDolphin asks Android to check the phone’s own internet connection. The results are kept only
-      on your device. To stop, delete the address in the app.</p>
+      does not answer, PingDolphin asks Android to check the phone’s own internet connection. If the address uses port 443 or you
+      turn this on, about once a day PingDolphin looks at the certificate of the same address and warns you when it is about to
+      expire. The results are kept only on your device; the widget and the quick settings tile show them and send nothing. To
+      stop, delete the address in the app.</p>
 
     <h2>3. Permissions and why they are needed</h2>
     <ul>
@@ -73,6 +83,9 @@
       <li>the computers you save for waking (name, address, MAC address);</li>
       <li>the addresses you watch (name, address, port), the result of the last check and an hourly history for the last
         24 hours;</li>
+      <li>the validity period and fingerprint of the certificates of the addresses you watch;</li>
+      <li>which update version you declined, on how many days you opened the app, how many checks succeeded and when the app
+        last asked for a rating, so that it asks rarely;</li>
       <li>whether Premium has been bought, so that no ads appear while the app starts (the app checks this with
         Google Play each time it is opened).</li>
     </ul>
@@ -98,8 +111,8 @@
     <p>If you buy Premium (section 7), PingDolphin stops loading ads and no longer asks for ad consent.</p>
 
     <h2>6. Sharing and selling of data</h2>
-    <p>We do not sell personal data and do not share it with anyone. Google receives data from the app for ad delivery and
-      purchases, as described here. Requests of the network tools go only where you direct them (sections 1 and 2).</p>
+    <p>We do not sell personal data and do not share it with anyone. Google receives data from the app for ad delivery,
+      purchases, updates and ratings, as described here. Requests of the network tools go only where you direct them (sections 1 and 2).</p>
 
     <h2>7. Purchases (Google Play)</h2>
     <p>Premium is an optional one-time purchase that removes ads. It is bought and paid for entirely in Google Play,
@@ -111,19 +124,27 @@
       date). We use it only for refunds, accounting and your support requests; Google keeps it under its own
       policies.</p>
 
-    <h2>8. Data retention and deletion</h2>
+    <h2>8. Updates and ratings (Google Play)</h2>
+    <p>If the app was installed from Google Play, it asks Google Play at most once a day whether there is a new version. Google Play
+      downloads and installs it, and only with your consent.</p>
+    <p>From time to time, after you have used PingDolphin for a while, the app may ask Google Play to show its rating card. You can
+      close it without rating. The <em>Rate PingDolphin</em> item in the settings opens the app’s page in Google Play. Your rating and review
+      go to Google Play under <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>; the app itself does not
+      receive them. Reviews are public on Google Play; we read them in Google Play Console and may reply.</p>
+
+    <h2>9. Data retention and deletion</h2>
     <p>We have no servers and keep no data about you, so there is nothing for us to delete. Data on your device
       (section 4) can be deleted in the app and is removed when you uninstall it. Data collected by Google for advertising,
       and the records of purchases in Google Play, are handled according to Google’s policies; you can manage them in your
       Google account and device settings.</p>
 
-    <h2>9. Children</h2>
+    <h2>10. Children</h2>
     <p>PingDolphin is not directed to children under 13 and we do not knowingly collect children’s personal data.</p>
 
-    <h2>10. Changes to this policy</h2>
+    <h2>11. Changes to this policy</h2>
     <p>If this policy changes, the updated version will be published on this page with a new effective date.</p>
 
-    <h2>11. Contact</h2>
+    <h2>12. Contact</h2>
     <p>Questions about this policy or about the app: <a href="mailto:abdukulov.work@gmail.com">abdukulov.work@gmail.com</a></p>
   </div>
   <footer><a href="../../">All app policies</a></footer>
